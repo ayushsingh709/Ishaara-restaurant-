@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishaara — Modern Indian Fine Dining, Lucknow</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #1A2E22;
+    --green-mid: #243D2C;
+    --ivory: #F5F0E8;
+    --ivory-dim: #EDE8DF;
+    --gold: #C9A84C;
+    --gold-light: #E2C97A;
+    --rose: #D4897A;
+    --near-black: #0D0D0D;
+    --text-body: #2A2A2A;
+    --text-muted: #6B6460;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--near-black);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(13,13,13,0.95) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(13,13,13,0.98); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-reserve {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+  }
+  .nav-reserve:hover { background: var(--gold); color: var(--near-black); }
+
+  /* ─── HERO ─── */
+  .hero {
+    height: 100vh; min-height: 700px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, #2A4A34 0%, #0D1A10 55%, #0D0D0D 100%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.35;
+  }
+  .hero-deco {
+    position: absolute; right: 8%; bottom: 10%;
+    width: 320px; height: 320px;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 50%;
+    animation: rotateSlow 30s linear infinite;
+  }
+  .hero-deco::after {
+    content: '';
+    position: absolute; inset: 20px;
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 50%;
+  }
+  @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 2rem;
+    animation: fadeUp 1.2s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.4rem; opacity: 0.9;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4.5rem, 12vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+    margin-bottom: 1.8rem;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle {
+    font-size: 0.85rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--ivory);
+    opacity: 0.55; margin-bottom: 3rem;
+  }
+  .hero-cta-group { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--near-black);
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 1rem 2.4rem;
+    cursor: pointer; font-weight: 500;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ivory); border: 1px solid rgba(245,240,232,0.35);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; padding: 1rem 2.4rem;
+    cursor: pointer; font-weight: 400;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0.4; animation: fadeUp 1.5s 0.5s ease both;
+  }
+  .hero-scroll span {
+    font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ivory);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--ivory), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 7rem 3rem; }
+
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .divider-gold {
+    width: 60px; height: 1px;
+    background: var(--gold); margin-bottom: 2.5rem;
+  }
+
+  /* ─── STORY ─── */
+  .story {
+    background: var(--green);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    border-radius: 0;
+  }
+  .story-section { background: var(--green); }
+  .story-text p {
+    font-size: 1.05rem; line-height: 1.9;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+  .story-visual {
+    position: relative;
+    height: 480px;
+  }
+  .story-card {
+    position: absolute;
+    background: var(--green-mid);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.5rem;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+  }
+  .story-card-main {
+    inset: 0 15% 15% 0;
+    background: linear-gradient(135deg, #243D2C, #1A2E22);
+  }
+  .story-card-accent {
+    width: 180px; height: 200px;
+    bottom: 0; right: 0;
+    background: var(--gold);
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .story-card-accent .hand-icon { font-size: 4rem; }
+  .story-card-stat {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: var(--gold-light); line-height: 1;
+  }
+  .story-card-label {
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(245,240,232,0.5);
+    margin-top: 0.4rem;
+  }
+
+  /* ─── MENU SECTION ─── */
+  .menu-section { background: var(--near-black); }
+  .menu-header { text-align: center; margin-bottom: 4rem; }
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 0;
+    margin-bottom: 4rem; border-bottom: 1px solid rgba(201,168,76,0.2);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: none; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(245,240,232,0.45);
+    padding: 1rem 2rem; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .tab-btn:hover { color: var(--ivory); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  .menu-category-tag {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; font-style: italic;
+    color: var(--gold-light); margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; max-width: 1000px; margin: 0 auto 4rem;
+  }
+  .menu-item {
+    padding: 1.5rem 1.8rem;
+    border-bottom: 1px solid rgba(245,240,232,0.06);
+    border-right: 1px solid rgba(245,240,232,0.06);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .menu-item:nth-child(2n) { border-right: none; }
+  .menu-item:hover { background: rgba(201,168,76,0.04); }
+  .menu-item-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 1rem; margin-bottom: 0.5rem;
+  }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400;
+    color: var(--ivory); line-height: 1.3;
+  }
+  .menu-item-price {
+    font-size: 0.85rem; color: var(--gold);
+    font-weight: 500; white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .menu-item-price .small-price {
+    font-size: 0.72rem;
+    color: rgba(201,168,76,0.6);
+    margin-right: 0.3rem;
+  }
+  .menu-item-desc {
+    font-size: 0.78rem; color: rgba(245,240,232,0.42);
+    line-height: 1.6; letter-spacing: 0.01em;
+  }
+  .menu-tag {
+    display: inline-block;
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-right: 5px; vertical-align: middle;
+    flex-shrink: 0;
+  }
+  .veg { background: #4CAF50; }
+  .nonveg { background: #D4897A; }
+
+  /* ─── DRINKS SECTION ─── */
+  .drinks-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .drinks-col { }
+  .drinks-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic; color: var(--rose);
+    margin-bottom: 1.5rem; padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(212,137,122,0.25);
+  }
+  .drink-item {
+    display: flex; justify-content: space-between;
+    align-items: baseline; padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(245,240,232,0.05);
+  }
+  .drink-name { font-size: 0.88rem; color: var(--ivory); font-weight: 300; }
+  .drink-price { font-size: 0.8rem; color: var(--gold); font-weight: 400; }
+
+  /* ─── AMBIANCE ─── */
+  .ambiance-section { background: var(--green); padding: 7rem 0; overflow: hidden; }
+  .ambiance-inner { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+  .ambiance-marquee {
+    display: flex; gap: 1.5rem; overflow: hidden;
+    margin-top: 3rem;
+  }
+  .ambiance-card {
+    flex-shrink: 0;
+    width: 320px; height: 400px;
+    background: var(--green-mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .ambiance-card:hover { transform: translateY(-6px); }
+  .ambiance-card-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; opacity: 0.08;
+    pointer-events: none;
+  }
+  .ambiance-card-label {
+    font-size: 0.65rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .ambiance-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300;
+    color: var(--ivory); line-height: 1.3;
+  }
+
+  /* ─── RESERVATION ─── */
+  .reservation-section {
+    background: var(--ivory);
+    color: var(--text-body);
+  }
+  .reservation-inner {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  .reservation-section .section-title { color: var(--green); }
+  .reservation-section .section-eyebrow { color: var(--gold); }
+  .reservation-section .divider-gold { margin: 0 auto 2.5rem; }
+  .reservation-section p {
+    font-size: 0.95rem; line-height: 1.8;
+    color: var(--text-muted); margin-bottom: 2.5rem;
+  }
+  .res-form {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 1.5rem;
+    text-align: left;
+  }
+  .res-form .full-width { grid-column: 1 / -1; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .form-field label {
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .form-field input, .form-field select {
+    background: var(--ivory-dim);
+    border: 1px solid rgba(26,46,34,0.15);
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--text-body);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-field input:focus, .form-field select:focus {
+    border-color: var(--gold);
+  }
+  .res-submit {
+    background: var(--green);
+    color: var(--ivory); border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.16em;
+    text-transform: uppercase; padding: 1.1rem 3rem;
+    cursor: pointer; width: 100%;
+    transition: background 0.25s;
+  }
+  .res-submit:hover { background: var(--green-mid); }
+
+  /* ─── INFO STRIP ─── */
+  .info-strip {
+    background: var(--near-black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+  }
+  .info-cell {
+    padding: 3rem; border-right: 1px solid rgba(201,168,76,0.1);
+    text-align: center;
+  }
+  .info-cell:last-child { border-right: none; }
+  .info-cell-icon { font-size: 1.8rem; margin-bottom: 1rem; opacity: 0.7; }
+  .info-cell-label {
+    font-size: 0.62rem; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .info-cell-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--ivory);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #050505;
+    padding: 3rem; text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.08);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    letter-spacing: 0.22em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .footer-tagline {
+    font-size: 0.7rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(245,240,232,0.25);
+    margin-bottom: 2rem;
+  }
+  .footer-note {
+    font-size: 0.72rem; color: rgba(245,240,232,0.2);
+    line-height: 1.8;
+  }
+
+  /* ─── HAND DIVIDER ─── */
+  .hand-divider {
+    text-align: center; padding: 1rem 0 0;
+    font-size: 1.6rem; opacity: 0.35;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .story { grid-template-columns: 1fr; gap: 3rem; }
+    .story-visual { height: 300px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-item:nth-child(2n) { border-right: 1px solid rgba(245,240,232,0.06); }
+    .drinks-grid { grid-template-columns: 1fr; }
+    .ambiance-card { width: 260px; height: 320px; }
+    .info-strip { grid-template-columns: 1fr; }
+    .info-cell { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .res-form { grid-template-columns: 1fr; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Ishaara</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#drinks">Bar</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#reserve">Reserve</a></li>
+  </ul>
+  <button class="nav-reserve" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lucknow · Modern Indian Fine Dining</p>
+    <h1 class="hero-title"><em>Ish</em>aara</h1>
+    <p class="hero-subtitle">A gesture of hospitality — spoken through flavour</p>
+    <div class="hero-cta-group">
+      <button class="btn-primary" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+      <button class="btn-ghost" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<div class="story-section" id="story">
+  <div class="story reveal" style="padding:7rem 3rem">
+    <div class="story-text">
+      <p class="section-eyebrow">The Philosophy</p>
+      <h2 class="section-title">Where every dish<br>tells a story</h2>
+      <div class="divider-gold"></div>
+      <p>Ishaara — meaning <em>a gesture, a signal</em> — was born from the belief that Indian cuisine deserves the same reverent stage as any great world kitchen. Each hand gesture on our menu is a silent conversation between chef and guest.</p>
+      <p>Our kitchen draws from the royal kitchens of Awadh, the coastal spice routes of Goa and Kerala, and the bold street chaats of Lucknow — reimagined with precision and heart.</p>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; font-style:italic; color:rgba(245,240,232,0.6);">"Govt. taxes as applicable. We levy a 10% service charge."</p>
+    </div>
+    <div class="story-visual">
+      <div class="story-card story-card-main">
+        <div class="story-card-stat">12+</div>
+        <div class="story-card-label">Culinary Regions Represented</div>
+      </div>
+      <div class="story-card story-card-accent">
+        <span class="hand-icon">🤌</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <p class="section-eyebrow">The Kitchen</p>
+    <h2 class="section-title">Our Menu</h2>
+    <div class="divider-gold" style="margin:0 auto 1rem;"></div>
+    <p style="font-size:0.82rem;color:rgba(245,240,232,0.4);letter-spacing:0.06em;">Standard measure is 30ml · Government taxes applicable</p>
+  </div>
+
+  <div class="menu-tabs reveal">
+    <button class="tab-btn active" onclick="showTab('chaat',this)">Chaat</button>
+    <button class="tab-btn" onclick="showTab('tandoor',this)">Tandoor</button>
+    <button class="tab-btn" onclick="showTab('curries',this)">Curries</button>
+    <button class="tab-btn" onclick="showTab('biryani',this)">Biryani & Rice</button>
+  </div>
+
+  <!-- CHAAT -->
+  <div class="menu-panel active" id="tab-chaat">
+    <p class="menu-category-tag" style="text-align:center">Chaat</p>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Pani Puri</span>
+          <span class="menu-item-price"><span class="small-price">165 /</span>275</span>
+        </div>
+        <p class="menu-item-desc">Green Moong · Potato · Sweet & Spicy Water</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Dilli Papdi Chaat</span>
+          <span class="menu-item-price"><span class="small-price">200 /</span>330</span>
+        </div>
+        <p class="menu-item-desc">Wheat Biscuits · Yoghurt · Potato · Medley of Chutneys</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Poppadam Platter</span>
+          <span class="menu-item-price">330</span>
+        </div>
+        <p class="menu-item-desc">Four Papad Varieties · Four Chutneys</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Baby Potato Sharlay</span>
+          <span class="menu-item-price">330</span>
+        </div>
+        <p class="menu-item-desc">Baby Potato · Fresh Fenugreek · Medley Of Chutneys</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Indore Bhutte Ki Khees</span>
+          <span class="menu-item-price">330</span>
+        </div>
+        <p class="menu-item-desc">Pan-Cooked Corn Chat · Jeeravan Spice Mix</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Dahi Puri</span>
+          <span class="menu-item-price"><span class="small-price">235 /</span>380</span>
+        </div>
+        <p class="menu-item-desc">Beaten Yoghurt · Ishaara Spice Mix · Medley of Chutneys</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Punjabi Samosa Chaat</span>
+          <span class="menu-item-price">440</span>
+        </div>
+        <p class="menu-item-desc">Aloo Samosa · Beaten Curd · Medley of Chutneys</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Sweet Potato & Beetroot Chaat</span>
+          <span class="menu-item-price">440</span>
+        </div>
+        <p class="menu-item-desc">Sweet Beaten Yoghurt · Tamarind-Date Chutney</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TANDOOR -->
+  <div class="menu-panel" id="tab-tandoor">
+    <p class="menu-category-tag" style="text-align:center">Tandoor</p>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Gunpowder Potatoes</span>
+          <span class="menu-item-price"><span class="small-price">265 /</span>430</span>
+        </div>
+        <p class="menu-item-desc">Desi Ghee · Broken Nuts · Molagapodi · Ishaara Spice Mix</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Purvanchal Ki Seekh</span>
+          <span class="menu-item-price"><span class="small-price">305 /</span>490</span>
+        </div>
+        <p class="menu-item-desc">Spinach · Sesame · Green Chilli · Cheddar · Roasted Lentils</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Beetroot Papad Seekh</span>
+          <span class="menu-item-price"><span class="small-price">320 /</span>530</span>
+        </div>
+        <p class="menu-item-desc">Kashmiri Chilli · Crème Fraîche · Dill Leaves</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Paneer Dori Kebab</span>
+          <span class="menu-item-price">550</span>
+        </div>
+        <p class="menu-item-desc">Hand-Crumbed Malai Paneer · White Spices · Herbs · Chilli</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Lahori Paneer Tikka</span>
+          <span class="menu-item-price"><span class="small-price">330 /</span>550</span>
+        </div>
+        <p class="menu-item-desc">Coriander Roots · Deghi Chilli · Cumin · Carom Seeds · Fenugreek</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Tandoori Paneer Roulade</span>
+          <span class="menu-item-price"><span class="small-price">330 /</span>550</span>
+        </div>
+        <p class="menu-item-desc">Malai Paneer · Exotic Vegetables · Bell Peppers</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Tandoori Broccoli</span>
+          <span class="menu-item-price"><span class="small-price">365 /</span>595</span>
+        </div>
+        <p class="menu-item-desc">Broccoli Florets · Spiced Hung Curd · Crème Fraîche</p>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:0.72rem;color:rgba(245,240,232,0.3);margin-top:1rem;">Prices shown as Small / Sharing</p>
+  </div>
+
+  <!-- CURRIES -->
+  <div class="menu-panel" id="tab-curries">
+    <p class="menu-category-tag" style="text-align:center">Curries (Non-Veg)</p>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Bengali Fish Curry</span>
+          <span class="menu-item-price">715</span>
+        </div>
+        <p class="menu-item-desc">Kasundi Mustard · Bengali Masala · Kashmiri Chilli</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Raw Mango Alleppey Prawn Curry</span>
+          <span class="menu-item-price">860</span>
+        </div>
+        <p class="menu-item-desc">Coconut Milk · Tomato · Curry Leaves</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Ishaara Butter Chicken</span>
+          <span class="menu-item-price">695</span>
+        </div>
+        <p class="menu-item-desc">Pulled Chicken · Tomato Makhani · Cream · Deghi Chilli</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Chicken Ghee Roast</span>
+          <span class="menu-item-price">660</span>
+        </div>
+        <p class="menu-item-desc">Black Pepper · Grated Coconut · Cashew Nuts · Desi Ghee</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Lucknow Chicken Korma</span>
+          <span class="menu-item-price">660</span>
+        </div>
+        <p class="menu-item-desc">Boneless Chicken · Cashew Nuts · Herbs · Yellow Chilli</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Rajasthani Laal Maas</span>
+          <span class="menu-item-price">795</span>
+        </div>
+        <p class="menu-item-desc">Lamb-on-the-bone · Red Chilli · Mace · Cardamom · Pepper · Cinnamon</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Beliram Gosht</span>
+          <span class="menu-item-price">780</span>
+        </div>
+        <p class="menu-item-desc">Boneless Lamb · Coriander · Winter Spices</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Awadhi Raan</span>
+          <span class="menu-item-price">1480</span>
+        </div>
+        <p class="menu-item-desc">Shank of Baby Lamb · Spice Rub · Roast Jus · Potli Masala</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Goa Green Chicken Curry</span>
+          <span class="menu-item-price">620</span>
+        </div>
+        <p class="menu-item-desc">Boneless Chicken · Poppy Seeds · Goan Vinegar</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Madras Lamb Curry</span>
+          <span class="menu-item-price">780</span>
+        </div>
+        <p class="menu-item-desc">Boneless Lamb · Coriander Leaves & Root · Deghi Chilli · Winter Spices</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIRYANI -->
+  <div class="menu-panel" id="tab-biryani">
+    <p class="menu-category-tag" style="text-align:center">Biryani & Rice</p>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Steamed Aged Basmati Rice</span>
+          <span class="menu-item-price">345</span>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Ghee Rice</span>
+          <span class="menu-item-price">395</span>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Dal Khichdi Platter For Two</span>
+          <span class="menu-item-price">655</span>
+        </div>
+        <p class="menu-item-desc">Raita · Chura Papad · Pickle · Kachumber</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Awadhi Vegetable Dum Biryani</span>
+          <span class="menu-item-price">635</span>
+        </div>
+        <p class="menu-item-desc">Exotic Vegetables · Awadhi Masala · Basmati Rice</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Ishaara Herbed Rice Tehari</span>
+          <span class="menu-item-price">580</span>
+        </div>
+        <p class="menu-item-desc">Garden Vegetables · Baby Roasted Potatoes · Basmati Rice · Allahabadi Masala</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag veg"></span>Gucchi Kashmiri Dum Biryani</span>
+          <span class="menu-item-price">880</span>
+        </div>
+        <p class="menu-item-desc">Kashmiri Morel Mushroom · Hand-Crumbed Spiced Paneer</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Chicken Dum Biryani</span>
+          <span class="menu-item-price">765</span>
+        </div>
+        <p class="menu-item-desc">Boneless Chicken · Garam Masala · Deghi Chilli · Kewra</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Sufiyani Chicken Biryani</span>
+          <span class="menu-item-price">780</span>
+        </div>
+        <p class="menu-item-desc">Boneless Chicken · Basmati Rice · Green Chilli · White Spices · Cashew Nuts</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Prawn Kedgeree</span>
+          <span class="menu-item-price">780</span>
+        </div>
+        <p class="menu-item-desc">Prawn · Aged Basmati Rice · Fresh Herbs · Curry Powder</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top">
+          <span class="menu-item-name"><span class="menu-tag nonveg"></span>Dindigul Lamb Biryani</span>
+          <span class="menu-item-price">790</span>
+        </div>
+        <p class="menu-item-desc">Boneless Lamb · Broken Rice · Nutmeg · Cloves</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<div class="story-section" id="drinks" style="background:var(--green)">
+  <section style="padding:7rem 3rem;max-width:1200px;margin:0 auto;">
+    <div class="menu-header reveal">
+      <p class="section-eyebrow">The Bar</p>
+      <h2 class="section-title">Cocktails & Spirits</h2>
+      <div class="divider-gold" style="margin:0 auto 1rem;"></div>
+      <p style="font-size:0.82rem;color:rgba(245,240,232,0.4);letter-spacing:0.06em;">Standard measure 30ml · All prices in ₹</p>
+    </div>
+    <div class="drinks-grid reveal">
+      <div class="drinks-col">
+        <div class="drinks-col-title">Signature Cocktails</div>
+        <div class="drink-item"><span class="drink-name">Sherly Temple</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">The Life Story</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Honey My Way</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Smoked Watermelon Margarita</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Lucknow Summer</span><span class="drink-price">595</span></div>
+        <div class="drinks-col-title" style="margin-top:2rem;">Classic Cocktails</div>
+        <div class="drink-item"><span class="drink-name">Mojito</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Whiskey Sour</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Bellini</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Cosmopolitan</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Old Fashioned</span><span class="drink-price">595</span></div>
+        <div class="drink-item"><span class="drink-name">Red / White Wine Sangria</span><span class="drink-price">595</span></div>
+      </div>
+      <div class="drinks-col">
+        <div class="drinks-col-title">Mocktails</div>
+        <div class="drink-item"><span class="drink-name">Classic Virgin Mojito</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Masala Mojito</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Orange & Mint Mojito</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Blushing Lady</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Twisterz</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Peachy Melon</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Pink Moon</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Not That Colada</span><span class="drink-price">310</span></div>
+        <div class="drink-item"><span class="drink-name">Virgin Toddy</span><span class="drink-price">310</span></div>
+        <div class="drinks-col-title" style="margin-top:2rem;">Freak Shakes</div>
+        <div class="drink-item"><span class="drink-name">Kit Kat Choco Freaky Shake</span><span class="drink-price">400</span></div>
+        <div class="drink-item"><span class="drink-name">Oreo Freak Shake</span><span class="drink-price">400</span></div>
+        <div class="drink-item"><span class="drink-name">Cold Coffee Frappe</span><span class="drink-price">350</span></div>
+      </div>
+      <div class="drinks-col">
+        <div class="drinks-col-title">Premium Whiskey</div>
+        <div class="drink-item"><span class="drink-name">J.W. Black Label</span><span class="drink-price">425</span></div>
+        <div class="drink-item"><span class="drink-name">Chivas Regal 18 Y.O.</span><span class="drink-price">725</span></div>
+        <div class="drink-item"><span class="drink-name">Monkey Shoulder</span><span class="drink-price">495</span></div>
+        <div class="drink-item"><span class="drink-name">Jack Daniels Tennessee Old No.</span><span class="drink-price">445</span></div>
+        <div class="drink-item"><span class="drink-name">Jameson Irish Whiskey</span><span class="drink-price">395</span></div>
+        <div class="drinks-col-title" style="margin-top:2rem;">Tea & Coffee</div>
+        <div class="drink-item"><span class="drink-name">Green Tea</span><span class="drink-price">170</span></div>
+        <div class="drink-item"><span class="drink-name">Earl Grey</span><span class="drink-price">170</span></div>
+        <div class="drink-item"><span class="drink-name">Espresso</span><span class="drink-price">170</span></div>
+        <div class="drink-item"><span class="drink-name">Americano</span><span class="drink-price">170</span></div>
+        <div class="drink-item"><span class="drink-name">Cappuccino</span><span class="drink-price">200</span></div>
+        <div class="drink-item"><span class="drink-name">Café Late</span><span class="drink-price">260</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- AMBIANCE -->
+<section class="ambiance-section">
+  <div class="ambiance-inner">
+    <p class="section-eyebrow reveal">The Experience</p>
+    <h2 class="section-title reveal">Dine at Ishaara</h2>
+    <div class="ambiance-marquee reveal">
+      <div class="ambiance-card">
+        <div class="ambiance-card-bg">🫙</div>
+        <div class="ambiance-card-label">From the Kitchen</div>
+        <div class="ambiance-card-title">Awadhi Dum — slow-cooked in sealed clay</div>
+      </div>
+      <div class="ambiance-card">
+        <div class="ambiance-card-bg">🌿</div>
+        <div class="ambiance-card-label">The Garden</div>
+        <div class="ambiance-card-title">Seasonal ingredients, regional provenance</div>
+      </div>
+      <div class="ambiance-card">
+        <div class="ambiance-card-bg">🪔</div>
+        <div class="ambiance-card-label">The Setting</div>
+        <div class="ambiance-card-title">Intimate dining rooms, curated for occasion</div>
+      </div>
+      <div class="ambiance-card">
+        <div class="ambiance-card-bg">🍷</div>
+        <div class="ambiance-card-label">The Bar</div>
+        <div class="ambiance-card-title">Craft cocktails inspired by Indian botanicals</div>
+      </div>
+      <div class="ambiance-card">
+        <div class="ambiance-card-bg">👋</div>
+        <div class="ambiance-card-label">The Gesture</div>
+        <div class="ambiance-card-title">Hospitality spoken without words — Ishaara</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation-section" id="reserve">
+  <div class="reservation-inner reveal">
+    <p class="section-eyebrow">Make a Reservation</p>
+    <h2 class="section-title">Join Us for an<br>Unforgettable Evening</h2>
+    <div class="divider-gold"></div>
+    <p>Reserve your table at Ishaara and let us craft an experience worthy of the occasion. Walk-ins welcome, reservations preferred.</p>
+    <div class="res-form">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name">
+      </div>
+      <div class="form-field">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91">
+      </div>
+      <div class="form-field">
+        <label>Date</label>
+        <input type="date">
+      </div>
+      <div class="form-field">
+        <label>Time</label>
+        <input type="time">
+      </div>
+      <div class="form-field">
+        <label>Guests</label>
+        <select>
+          <option>2 Guests</option>
+          <option>3 Guests</option>
+          <option>4 Guests</option>
+          <option>5 Guests</option>
+          <option>6+ Guests</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Occasion</label>
+        <select>
+          <option>Dinner</option>
+          <option>Birthday</option>
+          <option>Anniversary</option>
+          <option>Business Lunch</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field full-width">
+        <label>Special Requests</label>
+        <input type="text" placeholder="Dietary requirements, seating preferences...">
+      </div>
+    </div>
+    <button class="res-submit">Request Reservation</button>
+  </div>
+</section>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-cell">
+    <div class="info-cell-icon">📍</div>
+    <div class="info-cell-label">Location</div>
+    <div class="info-cell-value">Lucknow,<br>Uttar Pradesh</div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-icon">🕐</div>
+    <div class="info-cell-label">Hours</div>
+    <div class="info-cell-value">Lunch: 12:30 – 3:30 pm<br>Dinner: 7:00 – 11:30 pm</div>
+  </div>
+  <div class="info-cell">
+    <div class="info-cell-icon">📞</div>
+    <div class="info-cell-label">Reservations</div>
+    <div class="info-cell-value">+91 99999 00000<br>hello@ishaara.in</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ishaara</div>
+  <div class="footer-tagline">A gesture of hospitality — Lucknow</div>
+  <div class="footer-note">
+    Government taxes as applicable. A discretionary 10% service charge is levied.<br>
+    © 2026 Ishaara Restaurant. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Tab switching
+  function showTab(id, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Reservation submit
+  document.querySelector('.res-submit').addEventListener('click', () => {
+    const btn = document.querySelector('.res-submit');
+    btn.textContent = '✓ Request Sent — We\'ll Be in Touch';
+    btn.style.background = '#1A2E22';
+    setTimeout(() => {
+      btn.textContent = 'Request Reservation';
+      btn.style.background = '';
+    }, 4000);
+  });
+</script>
+</body>
+</html>
